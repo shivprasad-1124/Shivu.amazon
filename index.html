@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shivu.amazon - Online Shopping</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-top">
+            <div class="logo">
+                <span class="logo-icon">▷</span>
+                <span class="logo-text">shivu<span class="logo-dot">.amazon</span></span>
+            </div>
+            
+            <div class="delivery-location">
+                <i class="location-icon fas fa-map-marker-alt"></i>
+                <div class="location-text">
+                    <span class="deliver-to">Deliver to</span>
+                    <span class="location">Shivu 574201</span>
+                </div>
+            </div>
+            
+            <div class="search-bar">
+                <div class="search-dropdown">
+                    <select id="search-category">
+                        <option value="all">All</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="home">Home & Kitchen</option>
+                        <option value="books">Books</option>
+                        <option value="toys">Toys</option>
+                    </select>
+                </div>
+                <input type="text" class="search-input" id="search-input" placeholder="Search Amazon">
+                <button class="search-button" id="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <div class="header-right">
+                <div class="language-selector">
+                    <span>🇺🇸</span>
+                    <span class="lang-text">EN</span>
+                    <i class="fas fa-caret-down"></i>
+                </div>
+                
+                <div class="account-section">
+                    <span class="greeting">Hello, sign in</span>
+                    <span class="account-text">Account & Lists <i class="fas fa-caret-down"></i></span>
+                </div>
+                
+                <div class="returns">
+                    <span class="returns-text">Returns</span>
+                    <span class="orders-text">& Orders</span>
+                </div>
+                
+                <div class="cart-section" id="cart-icon">
+                    <div class="cart-count"><span id="cart-items-count">0</span></div>
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-text">Cart</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-bottom">
+            <div class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+                <span>All</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="nav-link"><i class="fas fa-bars"></i> All</a>
+                <a href="#" class="nav-link">Today's Deals</a>
+                <a href="#" class="nav-link">Customer Service</a>
+                <a href="#" class="nav-link">Registry</a>
+                <a href="#" class="nav-link">Gift Cards</a>
+                <a href="#" class="nav-link">Sell</a>
+            </nav>
+            <a href="#" class="shop-deals">Shop deals in Electronics</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-slider" id="hero-slider">
+            <div class="hero-slide active">
+                <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1600&q=80" alt="Sale">
+                <div class="hero-content">
+                    <h1>Great Indian Festival</h1>
+                    <p>Up to 80% off on Electronics, Fashion & More</p>
+                </div>
+            </div>
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1600&q=80" alt="Electronics">
+                <div class="hero-content">
+                    <h1>Electronics Sale</h1>
+                    <p>Latest gadgets at amazing prices</p>
+                </div>
+            </div>
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&q=80" alt="Fashion">
+                <div class="hero-content">
+                    <h1>Fashion Week</h1>
+                    <p>Trending styles at flat 50% off</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-dots" id="hero-dots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Category Filter -->
+        <section class="category-section">
+            <h2>Shop by Category</h2>
+            <div class="category-buttons">
+                <button class="category-btn active" data-category="all">
+                    <i class="fas fa-th-large"></i>
+                    <span>All Products</span>
+                </button>
+                <button class="category-btn" data-category="electronics">
+                    <i class="fas fa-laptop"></i>
+                    <span>Electronics</span>
+                </button>
+                <button class="category-btn" data-category="clothing">
+                    <i class="fas fa-tshirt"></i>
+                    <span>Clothing</span>
+                </button>
+                <button class="category-btn" data-category="home">
+                    <i class="fas fa-couch"></i>
+                    <span>Home & Kitchen</span>
+                </button>
+                <button class="category-btn" data-category="books">
+                    <i class="fas fa-book"></i>
+                    <span>Books</span>
+                </button>
+                <button class="category-btn" data-category="toys">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Toys & Games</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Product Grid -->
+        <section class="products-section">
+            <div class="products-header">
+                <h2>Products for You</h2>
+                <p class="results-count" id="results-count">Showing all products</p>
+            </div>
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Scroll to Top -->
+        <button class="scroll-top" id="scroll-top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-overlay" id="cart-overlay"></div>
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Shopping Cart <span id="cart-modal-count">(0 items)</span></h2>
+                <button class="close-cart" id="close-cart">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will be dynamically inserted here -->
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Your cart is empty</p>
+                    <a href="#" class="shop-now-btn">Shop now</a>
+                </div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Subtotal:</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+                <button class="checkout-btn">Proceed to Buy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Added to cart!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <button class="back-to-top" id="back-to-top">
+            Back to top
+        </button>
+        
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Get to Know Us</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press Releases</a></li>
+                    <li><a href="#">Shivu.amazon Science</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Connect with Us</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Make Money with Us</h3>
+                <ul>
+                    <li><a href="#">Sell on Shivu.amazon</a></li>
+                    <li><a href="#">Sell under Shivu.amazon Accelerator</a></li>
+                    <li><a href="#">Protect and Build Your Brand</a></li>
+                    <li><a href="#">Global Selling</a></li>
+                    <li><a href="#">Become an Affiliate</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Let Us Help You</h3>
+                <ul>
+                    <li><a href="#">COVID-19 and Shivu.amazon</a></li>
+                    <li><a href="#">Your Account</a></li>
+                    <li><a href="#">Returns Centre</a></li>
+                    <li><a href="#">Help</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="footer-logo">
+                <span class="logo-icon">▷</span>
+                <span class="logo-text">shivu<span class="logo-dot">.amazon</span></span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Conditions of Use</a>
+                <a href="#">Privacy Notice</a>
+                <a href="#">Interest-Based Ads</a>
+            </div>
+            <div class="copyright">
+                © 2024, Shivu.amazon, Inc. or its affiliates
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
